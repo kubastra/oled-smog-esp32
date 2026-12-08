@@ -12,42 +12,26 @@
   void setup()   {
     Wire.begin(21, 22);
     Serial.begin(9600);
-    display.begin(i2c_Address, true);/*
-    
-    display.drawPixel(10, 10, SH110X_WHITE);
-    display.display();*/
+    display.begin(i2c_Address, true);
   }
 
-  int x = 0;
-  bool flaga = false;
-  float pm_value = 2.6;
+  float pm_value = 2.5;
+  float pm25 = 0.0;
+  float pm10 = 0.0;
 
   void loop() {
     display.clearDisplay();
-    display.setTextSize(2);
+    display.setTextSize(1);
     display.setTextColor(SH110X_WHITE);
     display.setCursor(0, 0);
-    display.print("PM: ");
-    display.setCursor(48, 0);
-    display.print(pm_value);
+    display.print("PM2.5: ");
+    display.print(pm25);
+    display.println(" ug/m3");
+
+    display.print("PM10: ");
+    display.print(pm10);
+    display.print(" ug/m3");
+
     display.display();
-
-    /*display.display();
-    display.clearDisplay();
-    if(!flaga){
-      display.fillCircle(x, 15, 10, SH110X_WHITE);
-      x+=2;
-    }else{
-      display.fillCircle(x, 15, 10, SH110X_WHITE);
-      x-=2;
-    }
-    if(x >= 128 - 1 - 10){
-      flaga = true;
-    }else if(x<=10){
-      flaga = false;
-    }
-
-    delay(40);
-  */
-    
+    delay(200);
   }
